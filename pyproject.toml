@@ -1,0 +1,102 @@
+[project]
+name = "imagen"
+version = "0.1.0"
+description = "Telegram bot for image generation via ComfyUI (Flux.1)"
+readme = "README.md"
+requires-python = ">=3.9,<3.13"
+authors = [
+    { name = "kravdim", email = "kravdim@example.com" },
+]
+license = { text = "Proprietary" }
+keywords = ["telegram", "bot", "comfyui", "flux", "stable-diffusion", "image-generation"]
+
+# === Core dependencies (from SPEC п.4.2) ===
+dependencies = [
+    "aiogram>=3.15,<4",              # Telegram framework
+    "httpx>=0.27,<1",                # Async HTTP client
+    "pydantic>=2.7,<3",              # Data validation
+    "pydantic-settings>=2.4,<3",     # .env loading
+    "structlog>=24.1,<25",           # Structured logging
+    "aiosqlite>=0.20,<1",            # Async SQLite
+    "python-dotenv>=1.0,<2",         # .env file support
+]
+
+[project.optional-dependencies]
+# WebSocket для ComfyUI real-time прогресса (п.8.4) — для v2
+websocket = [
+    "websockets>=12,<14",
+]
+# Test dependencies
+test = [
+    "pytest>=8,<9",
+    "pytest-asyncio>=0.23,<1",
+    "pytest-cov>=5,<6",
+    "respx>=0.21,<1",               # httpx mocking
+]
+# Dev tools
+dev = [
+    "ruff>=0.4,<1",                 # linter + formatter
+    "mypy>=1.10,<2",                # type checker
+    "ipython>=8,<9",                # REPL
+]
+
+[project.scripts]
+imagen = "imagen.__main__:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["imagen"]
+
+# === uv configuration ===
+[dependency-groups]
+dev = [
+    "pytest>=8,<9",
+    "pytest-asyncio>=0.23,<1",
+    "pytest-cov>=5,<6",
+    "respx>=0.21,<1",
+    "ruff>=0.4,<1",
+    "mypy>=1.10,<2",
+    "ipython>=8,<9",
+]
+
+# === ruff ===
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "UP",  # pyupgrade
+]
+ignore = [
+    "E501",  # line too long (handled by formatter)
+    "B008",  # function call in default argument (pydantic Field)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011"]  # asserts in tests are fine
+
+# === pytest ===
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+
+# === mypy ===
+[tool.mypy]
+python_version = "3.9"
+strict = true
+warn_unused_ignores = true
+warn_return_any = true
+ignore_missing_imports = true
