@@ -17,7 +17,7 @@
 | 1.5 | _looks_nsfw false positive | ✅ ИСПРАВЛЕН | word-boundary regex (re.UNICODE), 23 теста |
 | 1.6 | generate_seed без seed | ⏭️ отложен | random без seed — норма для не-криптографического |
 | 1.7 | _LAST_PROMPTS теряется при рестарте | ⏭️ отложен | Можно в v2 |
-| 2.1 | Whitelist пустой = open access | ⏭️ отложен | MVP, dev convenience осознанный |
+| 2.1 | Whitelist пустой = open access | ✅ ИСПРАВЛЕН | Добавлен `IMAGEN_DENY_ON_EMPTY_WHITELIST` (deny-by-default) + WARNING лог. В .env включено `true`. 4 новых теста. |
 | 2.2 | _LazySettings race | ⏭️ отложен | Тесты sequential — race нерелевантен |
 | 2.3 | .env в .gitignore | ✅ ПРОВЕРЕНО | .gitignore содержит .env |
 | 3.1 | Новое DB-подключение на каждый вызов | ⏭️ отложен | v2 — aiosqlite |

@@ -25,6 +25,10 @@ def _isolate_settings(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     monkeypatch.setenv("IMAGEN_CACHE_DIR", str(tmp_path / "cache"))
     monkeypatch.setenv("IMAGEN_TELEGRAM_BOT_TOKEN", "TEST_TOKEN")
     monkeypatch.setenv("IMAGEN_TELEGRAM_ADMIN_ID", "12345")
+    # Test whitelist behavior independently of .env file; tests that need
+    # specific values will override via their own monkeypatch.
+    monkeypatch.setenv("IMAGEN_WHITELIST_RAW", "")
+    monkeypatch.setenv("IMAGEN_DENY_ON_EMPTY_WHITELIST", "false")
     # Сбрасываем singleton cache чтобы новые env vars применились
     import imagen.config
 

@@ -46,6 +46,13 @@ class Settings(BaseSettings):
     per_day_limit: int = 200
     global_per_hour_limit: int = 100
 
+    # === Security ===
+    deny_on_empty_whitelist: bool = False
+    """If True, an empty IMAGEN_WHITELIST_RAW denies ALL access (deny-by-default).
+    Recommended for production: set IMAGEN_DENY_ON_EMPTY_WHITELIST=true in .env.
+    Default (False) keeps the historical dev convenience of open access.
+    Env var: IMAGEN_DENY_ON_EMPTY_WHITELIST."""
+
     # === Storage ===
     db_path: Path = Path("~/imagen-data/db/imagen.db")
     output_dir: Path = Path("~/imagen-data/output")
